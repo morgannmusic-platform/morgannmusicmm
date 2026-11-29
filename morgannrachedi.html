@@ -6,17 +6,17 @@
     <meta charset="UTF-8">
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta property="og:description" content="Découvrez le parcours, la vision et les projets de Morgann Rachedi.">
-    <meta name="theme-color" content="#e0f4f8">
+    <meta name="description"
+        content="Découvrez le parcours, la vision, l'écosystème et les projets de Morgann Rachedi (Morgann Music).">
+    <meta name="theme-color" content="#f0f8fa">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        crossorigin="anonymous" />
 
     <link rel="stylesheet" href="assets/css/navbar.css">
     <link rel="stylesheet" href="assets/footer/footer.css">
@@ -34,10 +34,11 @@
           "name": "Morgann Rachedi",
           "alternateName": "Morgann Music",
           "url": "https://morgannmusic.uk/morgannrachedi.html",
-          "jobTitle": "Fondateur & Développeur",
+          "jobTitle": "Fondateur, Producteur & Développeur",
           "founder": {
             "@type": "Organization",
-            "name": "Morgann Music Platforms"
+            "name": "Morgann Music Platforms",
+            "url": "https://platforms.morgannmusic.uk"
           },
           "sameAs": [
             "https://music.apple.com/fr/artist/morgann-music/1820890727",
@@ -53,16 +54,17 @@
         :root {
             --bg-color: #f0f8fa;
             --bg-alt: #e4f3f7;
-            --card-bg: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.85);
             --text-main: #172d33;
             --text-muted: #5a7b85;
             --border-color: #d4ebf0;
             --accent-color: #2baec7;
+            --accent-dark: #2193a8;
             --accent-light: #e0f4f8;
             --font-title: 'Outfit', sans-serif;
             --font-body: 'Poppins', sans-serif;
             --radius-card: 28px;
-            --blue-shadow: rgba(43, 174, 199, 0.15);
+            --blue-shadow: rgba(43, 174, 199, 0.14);
         }
 
         * {
@@ -73,206 +75,276 @@
 
         body {
             background-color: var(--bg-color);
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(43, 174, 199, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 88% 25%, rgba(224, 244, 248, 0.9) 0%, transparent 50%);
             color: var(--text-main);
             font-family: var(--font-body);
             line-height: 1.6;
             overflow-x: hidden;
         }
 
-        h1,
-        h2,
-        h3 {
+        h1, h2, h3 {
             font-family: var(--font-title);
             letter-spacing: -0.02em;
             color: var(--text-main);
         }
 
-        .litual-tag-wrapper {
+        /* HERO */
+        .hero-section {
+            padding: 145px 24px 70px 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
             display: flex;
-            justify-content: center;
-            padding-top: 7rem;
+            flex-direction: column;
+            align-items: center;
         }
 
         .litual-badge {
             display: inline-flex;
             align-items: center;
-            gap: 0.75rem;
-            background: #ffffff;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.85);
             border: 1px solid var(--border-color);
-            padding: 0.6rem 1.4rem;
-            border-radius: 9999px;
-            font-size: 0.875rem;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
             font-weight: 600;
             color: var(--text-muted);
-            box-shadow: 0 4px 15px var(--blue-shadow);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 6px 20px var(--blue-shadow);
+            margin-bottom: 28px;
         }
 
         .litual-badge img {
-            width: 22px;
-            height: 22px;
+            width: 20px;
+            height: 20px;
             object-fit: contain;
         }
 
-        .hero-section {
-            padding: 3rem 2rem 4rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-            text-align: center;
+        .hero-title {
+            font-size: clamp(2.6rem, 6vw, 4.4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
         }
 
-        .hero-title {
-            font-size: clamp(2.5rem, 6vw, 4.2rem);
-            font-weight: 800;
-            line-height: 1.15;
-            margin-top: 1rem;
-            margin-bottom: 1.2rem;
-            color: var(--text-main);
+        .hero-title span {
+            color: var(--accent-color);
         }
 
         .hero-subtitle {
-            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            font-size: clamp(1.05rem, 2vw, 1.25rem);
             color: var(--text-muted);
-            max-width: 850px;
-            margin: 0 auto;
+            max-width: 780px;
+            margin-bottom: 34px;
+        }
+
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .stat-pill {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-pill i {
+            color: var(--accent-color);
+        }
+
+        /* SECTIONS */
+        .band-alt {
+            background-color: var(--bg-alt);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
         }
 
         .section-container {
-            padding: 4.5rem 2rem;
-            max-width: 1250px;
+            padding: 80px 24px;
+            max-width: 1200px;
             margin: 0 auto;
         }
 
         .section-header {
             text-align: center;
-            margin-bottom: 3.5rem;
+            margin-bottom: 50px;
         }
 
         .section-header h2 {
-            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-size: clamp(1.9rem, 4vw, 2.7rem);
             font-weight: 800;
-            margin-bottom: 0.75rem;
+            margin-bottom: 10px;
         }
 
         .section-header p {
             color: var(--text-muted);
-            font-size: 1.1rem;
+            font-size: 1.05rem;
+            max-width: 650px;
+            margin: 0 auto;
         }
 
-        .grid-wide {
+        /* ECOSYSTEM CARDS */
+        .grid-ecosystem {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 24px;
         }
 
-        .card {
+        .eco-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
             background: var(--card-bg);
-            border: 2px solid var(--border-color);
+            border: 1.5px solid var(--border-color);
             border-radius: var(--radius-card);
-            padding: 2.25rem;
+            padding: 30px;
+            text-decoration: none;
+            color: inherit;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             box-shadow: 0 12px 30px var(--blue-shadow);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: all 0.3s ease;
         }
 
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 18px 40px rgba(43, 174, 199, 0.22);
+        .eco-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-color);
+            box-shadow: 0 20px 45px rgba(43, 174, 199, 0.22);
         }
 
-        .card-emoji {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .card h3 {
+        .eco-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            background: var(--accent-light);
+            border: 1px solid var(--border-color);
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 1.35rem;
+            margin-bottom: 20px;
+        }
+
+        .eco-card h3 {
+            font-size: 1.3rem;
             font-weight: 700;
-            margin-bottom: 0.75rem;
+            margin-bottom: 10px;
         }
 
-        .card p {
+        .eco-card p {
             color: var(--text-muted);
-            font-size: 0.98rem;
-            line-height: 1.65;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
         }
 
+        .eco-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        /* TIMELINE */
         .timeline-wrapper {
-            background-color: var(--bg-alt);
-            padding: 5.5rem 0;
+            padding: 80px 0;
             overflow: hidden;
-            border-top: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color);
         }
 
         .timeline-container {
             display: flex;
-            gap: 2rem;
-            padding: 0 4rem;
+            gap: 24px;
+            padding: 10px 40px;
             width: max-content;
         }
 
         .timeline-card {
-            width: 360px;
+            width: 350px;
             background: var(--card-bg);
-            border: 2px solid var(--border-color);
+            border: 1.5px solid var(--border-color);
             border-radius: var(--radius-card);
-            padding: 2rem;
-            box-shadow: 0 10px 25px var(--blue-shadow);
+            padding: 28px;
+            box-shadow: 0 12px 28px var(--blue-shadow);
             flex-shrink: 0;
         }
 
         .timeline-year {
-            color: var(--accent-color);
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 50px;
+            background: var(--accent-light);
+            color: var(--accent-dark);
             font-family: var(--font-title);
-            font-size: 1.65rem;
+            font-size: 0.9rem;
             font-weight: 800;
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
+            margin-bottom: 14px;
         }
 
         .timeline-card h3 {
             font-size: 1.25rem;
             font-weight: 700;
-            margin-bottom: 0.75rem;
+            margin-bottom: 8px;
         }
 
         .timeline-card p {
             color: var(--text-muted);
-            font-size: 0.95rem;
+            font-size: 0.94rem;
         }
 
+        /* TECH STACK */
         .tech-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
         }
 
         .tech-item {
             background: var(--card-bg);
-            border: 2px solid var(--border-color);
-            padding: 1.4rem 1.6rem;
+            border: 1.5px solid var(--border-color);
+            padding: 18px 22px;
             border-radius: 20px;
             display: flex;
             align-items: center;
-            gap: 1rem;
+            gap: 14px;
             font-weight: 600;
+            font-size: 0.95rem;
             color: var(--text-main);
             box-shadow: 0 8px 20px var(--blue-shadow);
-            transition: transform 0.25s ease;
+            transition: transform 0.25s ease, border-color 0.25s ease;
         }
 
         .tech-item:hover {
             transform: translateY(-3px);
+            border-color: var(--accent-color);
         }
 
         .tech-item i {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             color: var(--accent-color);
+            width: 28px;
+            text-align: center;
         }
 
+        /* QUOTE & CTA */
         .quote-banner {
-            padding: 5.5rem 2rem;
+            padding: 80px 24px;
             text-align: center;
             background: var(--accent-light);
             border-top: 1px solid var(--border-color);
@@ -281,38 +353,47 @@
 
         .quote-banner blockquote {
             font-family: var(--font-title);
-            font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+            font-size: clamp(1.5rem, 3.2vw, 2.25rem);
             font-weight: 700;
             color: var(--text-main);
-            max-width: 900px;
-            margin: 0 auto;
+            max-width: 860px;
+            margin: 0 auto 28px auto;
             line-height: 1.4;
         }
 
-        .cta-section {
-            padding: 4.5rem 2rem;
-            text-align: center;
-            background: var(--bg-color);
-        }
-
-        .btn-link {
+        .btn-primary {
             display: inline-flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 10px;
             background: var(--accent-color);
             color: #ffffff;
-            padding: 1rem 2.25rem;
+            padding: 13px 28px;
             border-radius: 50px;
             font-weight: 600;
-            font-size: 1.05rem;
+            font-size: 1rem;
             text-decoration: none;
             box-shadow: 0 10px 25px rgba(43, 174, 199, 0.3);
-            transition: background-color 0.25s ease, transform 0.25s ease;
+            transition: all 0.25s ease;
         }
 
-        .btn-link:hover {
-            background: #2395ab;
-            transform: translateY(-3px);
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .timeline-wrapper {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .timeline-container {
+                padding: 10px 24px;
+            }
+
+            .timeline-card {
+                width: 290px;
+            }
         }
     </style>
 </head>
@@ -321,152 +402,149 @@
     <div id="navbar-container"></div>
     <script src="assets/js/navbar.js"></script>
 
-    <div class="litual-tag-wrapper">
-        <div class="litual-badge">
-            <img src="https://mm-cp.uk/assets/img/litual/litual-logo.png" alt="Litual AI Logo">
-            <span>Textes générés avec les connaissances de Litual AI</span>
-        </div>
-    </div>
+    <main>
+        <!-- HERO -->
+        <section class="hero-section">
+            <div class="litual-badge gsap-hero">
+                <img src="https://mm-cp.uk/assets/img/litual/litual-logo.png" alt="Litual AI Logo">
+                <span>Biographie structurée avec Litual AI</span>
+            </div>
 
-    <section class="hero-section">
-        <h1 class="hero-title gsap-hero">Morgann Rachedi 🎹⚡️</h1>
-        <p class="hero-subtitle gsap-hero">
-            Producteur de musique, développeur web et créateur d'outils numériques. Découvrez son univers, son histoire
-            depuis Condrieu et l'ensemble de ses projets innovants.
-        </p>
-    </section>
+            <h1 class="hero-title gsap-hero">Morgann <span>Rachedi</span></h1>
+            <p class="hero-subtitle gsap-hero">
+                Producteur de musique, développeur full-stack et fondateur de l'association Morgann Music Platforms.
+                Découvrez son parcours depuis Condrieu et les infrastructures numériques qu'il conçoit.
+            </p>
 
-    <section class="section-container"
-        style="background-color: var(--bg-alt); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
-        <div class="section-header gsap-reveal">
-            <h2>L'Écosystème Morgann Music Platforms 🚀</h2>
-            <p>Les différentes branches et projets développés pour la musique, le web et le jeu vidéo.</p>
-        </div>
-        <div class="grid-wide">
-            <a href="https://mm-cp.uk" target="_blank" style="text-decoration: none; color: inherit;">
-                <div class="card gsap-reveal">
-                    <div class="card-emoji">📦</div>
-                    <h3>Morgann Music CP</h3>
-                    <p>Label indépendant et distributeur musical offrant un accompagnement complet et une infrastructure
-                        de diffusion pour les artistes sur toutes les plateformes de streaming.</p>
+            <div class="hero-stats gsap-hero">
+                <span class="stat-pill"><i class="fa-solid fa-location-dot"></i> Condrieu, France</span>
+                <span class="stat-pill"><i class="fa-solid fa-music"></i> Morgann Music</span>
+                <span class="stat-pill"><i class="fa-solid fa-layer-group"></i> Association Loi 1901</span>
+            </div>
+        </section>
+
+        <!-- ÉCOSYSTÈME -->
+        <section class="band-alt">
+            <div class="section-container">
+                <div class="section-header gsap-reveal">
+                    <h2>L'Écosystème Morgann Music Platforms</h2>
+                    <p>Les différentes branches techniques et créatives développées autour de la musique, du web, de
+                        l'IA et du jeu vidéo.</p>
                 </div>
-            </a>
-            <a href="https://litual.ai.mm-cp.uk" target="_blank" style="text-decoration: none; color: inherit;">
-                <div class="card gsap-reveal">
-                    <div class="card-emoji">🤖</div>
-                    <h3>Litual AI (Morgann AI CP)</h3>
-                    <p>Développée sous la branche IA, Litual AI (anciennement Morgann Music AI) est l'intelligence
-                        artificielle conversationnelle et analytique intégrée à nos services.</p>
+
+                <div class="grid-ecosystem">
+                    <a href="https://mm-cp.uk" target="_blank" rel="noopener" class="eco-card gsap-reveal">
+                        <div>
+                            <div class="eco-icon"><i class="fa-solid fa-compact-disc"></i></div>
+                            <h3>Morgann Music CP</h3>
+                            <p>Label indépendant et distributeur musical offrant une infrastructure complète de diffusion
+                                sur plus de 470 plateformes de streaming, avec services Link, Play et Lyrics.</p>
+                        </div>
+                        <span class="eco-link">Découvrir mm-cp.uk <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+
+                    <a href="https://dev.mm-cp.uk" target="_blank" rel="noopener" class="eco-card gsap-reveal">
+                        <div>
+                            <div class="eco-icon"><i class="fa-solid fa-code"></i></div>
+                            <h3>Morgann Dev CP</h3>
+                            <p>Branche d'ingénierie logicielle et de développement web concevant l'architecture cloud,
+                                les API serverless et les plateformes sur mesure de l'écosystème.</p>
+                        </div>
+                        <span class="eco-link">Découvrir dev.mm-cp.uk <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+
+                    <a href="https://litual.ai.mm-cp.uk" target="_blank" rel="noopener" class="eco-card gsap-reveal">
+                        <div>
+                            <div class="eco-icon"><i class="fa-solid fa-microchip"></i></div>
+                            <h3>Litual AI (Morgann AI CP)</h3>
+                            <p>Laboratoire d'intelligence artificielle éditant Litual AI, solution conversationnelle,
+                                analytique et de vérification intégrée aux outils créateurs.</p>
+                        </div>
+                        <span class="eco-link">Découvrir Litual AI <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+
+                    <a href="https://games.morgannmusic.uk" target="_blank" rel="noopener" class="eco-card gsap-reveal">
+                        <div>
+                            <div class="eco-icon"><i class="fa-solid fa-gamepad"></i></div>
+                            <h3>Morgann Music Games</h3>
+                            <p>Studio de création interactive développant le jeu de course et d'exploration 3D
+                                <strong>Rhône Valley Racers</strong> en collaboration avec Elia Bravos Germond.</p>
+                        </div>
+                        <span class="eco-link">Découvrir games.morgannmusic.uk <i
+                                class="fa-solid fa-arrow-right"></i></span>
+                    </a>
                 </div>
-            </a>
-            <a href="https://dev.mm-cp.uk" target="_blank" style="text-decoration: none; color: inherit;">
-                <div class="card gsap-reveal">
-                    <div class="card-emoji">💻</div>
-                    <h3>Morgann Dev CP</h3>
-                    <p>La branche de développement logiciel et web qui conçoit l'ensemble des plateformes, outils
-                        d'encodage et architectures cloud du groupe.</p>
+            </div>
+        </section>
+
+        <!-- CHRONOLOGIE -->
+        <section class="timeline-wrapper">
+            <div class="section-header gsap-reveal">
+                <h2>Chronologie du Parcours</h2>
+                <p>Les étapes clés de l'évolution artistique et technique.</p>
+            </div>
+
+            <div class="timeline-container" id="timeline">
+                <div class="timeline-card">
+                    <span class="timeline-year">20 Mars 2024</span>
+                    <h3>Première Sortie Musicale</h3>
+                    <p>Publication du premier titre instrumental « Ma Musique » sur YouTube, marquant le point de départ
+                        du projet artistique.</p>
                 </div>
-            </a>
-            <a href="https://dev.mm-cp.uk" target="_blank" style="text-decoration: none; color: inherit;">
-                <div class="card gsap-reveal">
-                    <div class="card-emoji">🏎️</div>
-                    <h3>Rhône Valley Racers (Morgann Music Games)</h3>
-                    <p>Projet de jeu vidéo de simulation de conduite dans la vallée du Rhône, développé par la branche
-                        Morgann Music Games en collaboration avec Elia Bravos Germond.</p>
+
+                <div class="timeline-card">
+                    <span class="timeline-year">2025</span>
+                    <h3>Identité & Premiers Outils Web</h3>
+                    <p>Structuration de la marque Morgann Music, lancement de la première version de Morgann Music AI
+                        et développement du service de liens.</p>
                 </div>
+
+                <div class="timeline-card">
+                    <span class="timeline-year">2026</span>
+                    <h3>Infrastructure Cloud & Association</h3>
+                    <p>Transition vers l'association loi 1901 Morgann Music Platforms, refonte de Morgann Music CP,
+                        lancement de Play, Lyrics et de Litual AI.</p>
+                </div>
+
+                <div class="timeline-card">
+                    <span class="timeline-year">2027 & Futur</span>
+                    <h3>Réouverture CP & Gaming 3D</h3>
+                    <p>Réouverture officielle de Morgann Music CP le 1er janvier 2027, sortie de l'album MMXXVII et
+                        développement de Rhône Valley Racers.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- STACK TECHNIQUE -->
+        <section class="band-alt">
+            <div class="section-container">
+                <div class="section-header gsap-reveal">
+                    <h2>Technologies & Infrastructure</h2>
+                    <p>Une architecture sans framework lourd, pensée pour la rapidité et l'efficacité.</p>
+                </div>
+
+                <div class="tech-grid gsap-reveal">
+                    <div class="tech-item"><i class="fa-brands fa-cloudflare"></i> Cloudflare Workers, Pages, D1 & R2</div>
+                    <div class="tech-item"><i class="fa-brands fa-js"></i> HTML5, CSS3 & JavaScript Vanilla</div>
+                    <div class="tech-item"><i class="fa-solid fa-fire"></i> Firebase Auth & APIs REST</div>
+                    <div class="tech-item"><i class="fa-brands fa-github"></i> Git & Déploiement Continu GitHub</div>
+                    <div class="tech-item"><i class="fa-solid fa-sliders"></i> Logic Pro & Audio Spatial</div>
+                    <div class="tech-item"><i class="fa-solid fa-cubes"></i> Blender & Unity 3D</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CITATION -->
+        <section class="quote-banner">
+            <blockquote class="gsap-reveal">
+                « Utiliser la technologie et la création musicale pour construire des outils indépendants, rapides et
+                accessibles. »
+            </blockquote>
+            <a href="https://platforms.morgannmusic.uk" target="_blank" rel="noopener" class="btn-primary gsap-reveal">
+                Explorer toutes les plateformes <i class="fa-solid fa-arrow-up-right-from-square"></i>
             </a>
-        </div>
-    </section>
-
-    <section class="section-container"
-        style="background-color: var(--bg-alt); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
-        <div class="section-header gsap-reveal">
-            <h2>L'Écosystème Morgann Music 🚀</h2>
-            <p>Les différentes branches et projets développés pour la musique et le web.</p>
-        </div>
-        <div class="grid-wide">
-            <div class="card gsap-reveal">
-                <div class="card-emoji">📦</div>
-                <h3>Morgann Music CP</h3>
-                <p>Label indépendant et distributeur musical offrant un accompagnement complet et une infrastructure de
-                    diffusion pour les artistes sur toutes les plateformes de streaming.</p>
-            </div>
-            <div class="card gsap-reveal">
-                <div class="card-emoji">🤖</div>
-                <h3>Litual AI</h3>
-                <p>Anciennement Morgann Music AI, Litual AI est la branche d'intelligence artificielle dédiée aux
-                    solutions innovantes et aux outils conversationnels interactifs.</p>
-            </div>
-            <div class="card gsap-reveal">
-                <div class="card-emoji">🔗</div>
-                <h3>Morgann Music Link</h3>
-                <p>Anciennement Morgann Music Send, ce service permet de centraliser et de partager instantanément les
-                    liens vers toutes les plateformes d'écoute dès la sortie des morceaux.</p>
-            </div>
-            <div class="card gsap-reveal">
-                <div class="card-emoji">🏎️</div>
-                <h3>Rhône Valley Racers</h3>
-                <p>Projet de jeu vidéo actuellement en cours de développement en collaboration avec sa cousine Elia
-                    Bravos Germond, combinant conception graphique et programmation.</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="timeline-wrapper">
-        <div class="section-header gsap-reveal">
-            <h2>Chronologie du Parcours ⏳</h2>
-            <p>Les étapes clés du développement des projets</p>
-        </div>
-        <div class="timeline-container" id="timeline">
-            <div class="timeline-card">
-                <div class="timeline-year">20 Mar 2024 🎵</div>
-                <h3>Premier Titre</h3>
-                <p>Publication du morceau "Ma Musique" sur la chaîne YouTube Morgann Musique, marquant le lancement
-                    officiel du projet musical.</p>
-            </div>
-            <div class="timeline-card">
-                <div class="timeline-year">2025 🎨</div>
-                <h3>Identité & Outils</h3>
-                <p>Évolution du nom de la chaîne vers Morgann Music, création du premier site de liens et structuration
-                    de la marque globale.</p>
-            </div>
-            <div class="timeline-card">
-                <div class="timeline-year">2026 🌐</div>
-                <h3>Expansion Serveur & Web</h3>
-                <p>Lancement de Morgann Music CP, migration de Morgann Music AI vers Litual AI, et mise en place d'une
-                    infrastructure cloud avancée.</p>
-            </div>
-            <div class="timeline-card">
-                <div class="timeline-year">Futur 🕹️</div>
-                <h3>Gaming & Innovation</h3>
-                <p>Finalisation du jeu vidéo Rhône Valley Racers et développement continu des services d'intelligence
-                    artificielle.</p>
-            </div>
-        </div>
-    </section>
-
-
-    <section class="section-container">
-        <div class="section-header gsap-reveal">
-            <h2>Technologies & Stack 🛠️</h2>
-            <p>Les outils et frameworks utilisés pour faire tourner les services.</p>
-        </div>
-        <div class="tech-grid gsap-reveal">
-            <div class="tech-item"><i class="fa-brands fa-cloudflare"></i> Cloudflare Workers, Pages, D1 & R2</div>
-            <div class="tech-item"><i class="fa-brands fa-github"></i> GitHub Repositories & Actions</div>
-            <div class="tech-item"><i class="fa-solid fa-fire"></i> Firebase Auth & Storage</div>
-            <div class="tech-item"><i class="fa-solid fa-code"></i> Swift & JavaScript</div>
-            <div class="tech-item"><i class="fa-brands fa-js"></i> GSAP & HTML5/CSS3</div>
-            <div class="tech-item"><i class="fa-brands fa-apple"></i> macOS & Apple Ecosystem</div>
-        </div>
-    </section>
-
-    <section class="quote-banner">
-        <blockquote class="gsap-reveal">
-            « Utiliser la technologie et la passion pour construire des outils indépendants, accessibles et performants.
-            » ✨
-        </blockquote>
-    </section>
+        </section>
+    </main>
 
     <div id="footer-container"></div>
     <script src="assets/js/footer.js"></script>
@@ -475,10 +553,10 @@
         gsap.registerPlugin(ScrollTrigger);
 
         gsap.from(".gsap-hero", {
-            duration: 1,
-            y: 30,
+            duration: 0.9,
+            y: 25,
             opacity: 0,
-            stagger: 0.2,
+            stagger: 0.15,
             ease: "power2.out"
         });
 
@@ -486,11 +564,11 @@
             gsap.from(element, {
                 scrollTrigger: {
                     trigger: element,
-                    start: "top 85%",
-                    toggleActions: "play none none reverse"
+                    start: "top 88%",
+                    toggleActions: "play none none none"
                 },
-                duration: 0.8,
-                y: 30,
+                duration: 0.75,
+                y: 25,
                 opacity: 0,
                 ease: "power2.out"
             });
@@ -499,7 +577,7 @@
         const timelineContainer = document.getElementById("timeline");
         if (timelineContainer && window.innerWidth > 768) {
             gsap.to(timelineContainer, {
-                x: () => -(timelineContainer.scrollWidth - window.innerWidth + 100),
+                x: () => -(timelineContainer.scrollWidth - window.innerWidth + 80),
                 ease: "none",
                 scrollTrigger: {
                     trigger: ".timeline-wrapper",

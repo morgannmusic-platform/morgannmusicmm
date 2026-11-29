@@ -2,16 +2,21 @@
 <html lang="fr">
 
 <head>
-    <title>Morgann Music - Site Officiel</title>
+    <title>Morgann Music — Site Officiel</title>
     <meta charset="UTF-8">
     <link rel="apple-touch-icon" href="/assets/img/Icons/apple-touch-icon.png">
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" content="#e0f4f8">
+    <meta name="description"
+        content="Univers musical officiel de Morgann Music (Morgann Rachedi). Écoutez les dernières sorties et découvrez les prochains projets.">
+    <meta name="theme-color" content="#f0f8fa">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         crossorigin="anonymous" />
 
     <link rel="stylesheet" href="assets/css/navbar.css">
@@ -24,9 +29,9 @@
       "@graph": [
         {
           "@type": "Organization",
-          "@id": "https://morgannmusic.uk/#organization",
+          "@id": "https://platforms.morgannmusic.uk/#organization",
           "name": "Morgann Music Platforms",
-          "url": "https://morgannmusic.uk"
+          "url": "https://platforms.morgannmusic.uk"
         },
         {
           "@type": "MusicGroup",
@@ -35,9 +40,9 @@
           "alternateName": "Morgann Rachedi",
           "url": "https://morgannmusic.uk",
           "memberOf": {
-            "@id": "https://morgannmusic.uk/#organization"
+            "@id": "https://platforms.morgannmusic.uk/#organization"
           },
-          "genre": ["Instrumental", "Music"],
+          "genre": ["Electronic", "Pop", "Instrumental"],
           "sameAs": [
             "https://music.apple.com/fr/artist/morgann-music/1820890727",
             "https://open.spotify.com/intl-fr/artist/0WJlJdaavSKPNoCSSHb8OC",
@@ -50,7 +55,7 @@
           "@id": "https://morgannmusic.uk/#person",
           "name": "Morgann Rachedi",
           "alternateName": "Morgann Music",
-          "url": "https://morgannmusic.uk",
+          "url": "https://morgannmusic.uk/morgannrachedi.html",
           "birthPlace": {
             "@type": "Place",
             "name": "Vienne, France"
@@ -69,66 +74,127 @@
     <div id="navbar-container"></div>
     <script src="assets/js/navbar.js"></script>
 
-    <header class="hero-header">
-        <div class="hero-content">
-            <div class="logo-wrapper">
-                <img src="logoam.png" alt="Morgann Music Logo" class="main-logo">
-            </div>
-            <p id="artist-description" class="artist-desc">Chargement des informations...</p>
-        </div>
-    </header>
+    <main>
+        <!-- HERO SECTION -->
+        <header class="hero-header">
+            <div class="hero-glow"></div>
+            <div class="hero-content">
+                <span class="hero-pill">
+                    <span class="pulse-dot"></span> Artiste & Producteur Indépendant
+                </span>
 
-    <section class="release-section" id="last-release-section">
-        <div class="section-container">
-            <div class="release-card">
-                <div class="cover-wrapper" id="last-cover-container">
-                    <img id="last-cover" src="" alt="Pochette dernière sortie" class="hidden">
-                    <video id="last-motion" autoplay loop muted playsinline preload="metadata" class="hidden"></video>
-                    <div id="last-cover-skeleton" class="skeleton cover-skeleton"></div>
+                <div class="logo-wrapper">
+                    <img src="logoam.png" alt="Morgann Music Logo" class="main-logo">
                 </div>
-                <div class="release-details">
-                    <span class="status-tag tag-last">Dernière Sortie</span>
-                    <h2 id="last-title" class="loading-text">--</h2>
-                    <h3 id="last-artist" class="loading-text">--</h3>
-                    <p class="release-subtext">Disponible dès maintenant sur vos plateformes d'écoute.</p>
-                    <div class="buttons-group" id="last-links">
-                        <a href="#" target="_blank" id="last-spotify" class="btn btn-spotify hidden"><i
-                                class="fa-brands fa-spotify"></i> Spotify</a>
-                        <a href="#" target="_blank" id="last-apple" class="btn btn-apple hidden"><i
-                                class="fa-brands fa-apple"></i> Apple Music</a>
+
+                <p id="artist-description" class="artist-desc">
+                    Chargement de la biographie...
+                </p>
+
+                <div class="social-pills">
+                    <a href="https://music.apple.com/fr/artist/morgann-music/1820890727" target="_blank"
+                        rel="noopener" class="social-pill" aria-label="Apple Music">
+                        <i class="fa-brands fa-apple"></i> Apple Music
+                    </a>
+                    <a href="https://open.spotify.com/intl-fr/artist/0WJlJdaavSKPNoCSSHb8OC" target="_blank"
+                        rel="noopener" class="social-pill" aria-label="Spotify">
+                        <i class="fa-brands fa-spotify"></i> Spotify
+                    </a>
+                    <a href="https://www.youtube.com/@Morgann.Music_m" target="_blank" rel="noopener"
+                        class="social-pill" aria-label="YouTube">
+                        <i class="fa-brands fa-youtube"></i> YouTube
+                    </a>
+                    <a href="https://play.morgannmusic.uk/artiste?id=1" target="_blank" rel="noopener" class="social-pill accent-pill">
+                        <i class="fa-solid fa-play"></i> Écouter sur Play
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- DERNIÈRE SORTIE -->
+        <section class="release-section" id="last-release-section">
+            <div class="section-container">
+                <article class="release-card">
+                    <div class="cover-wrapper" id="last-cover-container">
+                        <img id="last-cover" src="" alt="Pochette dernière sortie" class="hidden">
+                        <video id="last-motion" autoplay loop muted playsinline preload="metadata"
+                            class="hidden"></video>
+                        <div id="last-cover-skeleton" class="skeleton cover-skeleton"></div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <section class="release-section" id="next-release-section">
-        <div class="section-container">
-            <div class="release-card reverse">
-                <div class="cover-wrapper" id="next-cover-container">
-                    <img id="next-cover" src="" alt="Pochette prochaine sortie" class="hidden">
-                    <video id="next-motion" autoplay loop muted playsinline preload="metadata" class="hidden"></video>
-                    <div id="next-cover-skeleton" class="skeleton cover-skeleton"></div>
-                </div>
-                <div class="release-details">
-                    <div class="date-badge hidden" id="next-date-box">
-                        <span class="date-day" id="next-day">--</span>
-                        <div class="date-month-year">
-                            <span class="date-month" id="next-month">--</span>
-                            <span class="date-year" id="next-year">--</span>
+                    <div class="release-details">
+                        <div class="meta-row">
+                            <span class="status-tag tag-last">
+                                <i class="fa-solid fa-compact-disc"></i> Dernière Sortie
+                            </span>
+                            <span id="last-date-label" class="release-date-chip hidden"></span>
+                        </div>
+
+                        <h2 id="last-title">Chargement...</h2>
+                        <h3 id="last-artist">Morgann Music</h3>
+                        <p class="release-subtext">
+                            Disponible dès maintenant en haute qualité sur l'ensemble des plateformes de streaming.
+                        </p>
+
+                        <div class="buttons-group" id="last-links">
+                            <a href="#" target="_blank" rel="noopener" id="last-spotify"
+                                class="btn btn-spotify hidden">
+                                <i class="fa-brands fa-spotify"></i> Spotify
+                            </a>
+                            <a href="#" target="_blank" rel="noopener" id="last-apple" class="btn btn-apple hidden">
+                                <i class="fa-brands fa-apple"></i> Apple Music
+                            </a>
+                            <a href="https://link.morgannmusic.uk" target="_blank" rel="noopener" id="last-smartlink"
+                                class="btn btn-glass">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Toutes les plateformes
+                            </a>
                         </div>
                     </div>
-                    <h2 id="next-title" class="loading-text">--</h2>
-                    <h3 id="next-artist" class="loading-text">--</h3>
-                    <p class="release-subtext">Projet à venir. Bloquez la date sur votre calendrier !</p>
-                    <div class="buttons-group">
-                        <a id="next-gcal" href="#" target="_blank" class="btn btn-calendar hidden"><i
-                                class="fa-brands fa-google"></i> Google Calendar</a>
-                    </div>
-                </div>
+                </article>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- PROCHAINE SORTIE -->
+        <section class="release-section" id="next-release-section">
+            <div class="section-container">
+                <article class="release-card reverse">
+                    <div class="cover-wrapper" id="next-cover-container">
+                        <img id="next-cover" src="" alt="Pochette prochaine sortie" class="hidden">
+                        <video id="next-motion" autoplay loop muted playsinline preload="metadata"
+                            class="hidden"></video>
+                        <div id="next-cover-skeleton" class="skeleton cover-skeleton"></div>
+                    </div>
+
+                    <div class="release-details">
+                        <div class="meta-row">
+                            <span class="status-tag tag-next">
+                                <i class="fa-regular fa-clock"></i> À venir
+                            </span>
+                            <div class="date-badge hidden" id="next-date-box">
+                                <span class="date-day" id="next-day">--</span>
+                                <div class="date-month-year">
+                                    <span class="date-month" id="next-month">--</span>
+                                    <span class="date-year" id="next-year">--</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h2 id="next-title">Chargement...</h2>
+                        <h3 id="next-artist">Morgann Music</h3>
+                        <p class="release-subtext">
+                            Prochain projet en approche. Ajoutez la sortie à votre agenda pour ne rien manquer.
+                        </p>
+
+                        <div class="buttons-group">
+                            <a id="next-gcal" href="#" target="_blank" rel="noopener" class="btn btn-calendar hidden">
+                                <i class="fa-regular fa-calendar-plus"></i> Ajouter au calendrier
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
 
     <div id="footer-container"></div>
     <script src="assets/js/footer.js"></script>
