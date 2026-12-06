@@ -28,25 +28,20 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "Organization",
-          "@id": "https://platforms.morgannmusic.uk/#organization",
-          "name": "Morgann Music Platforms",
-          "url": "https://platforms.morgannmusic.uk"
-        },
-        {
           "@type": "MusicGroup",
           "@id": "https://morgannmusic.uk/#artist",
           "name": "Morgann Music",
           "alternateName": "Morgann Rachedi",
           "url": "https://morgannmusic.uk",
-          "memberOf": {
-            "@id": "https://platforms.morgannmusic.uk/#organization"
-          },
+          "image": "https://morgannmusic.uk/logoam.png",
+          "description": "Artiste, compositeur et producteur indépendant français.",
           "genre": ["Electronic", "Pop", "Instrumental"],
           "sameAs": [
             "https://music.apple.com/fr/artist/morgann-music/1820890727",
             "https://open.spotify.com/intl-fr/artist/0WJlJdaavSKPNoCSSHb8OC",
             "https://www.youtube.com/@Morgann.Music_m",
+            "https://music.youtube.com/@Morgann.Music_m",
+            "https://www.instagram.com/morgann.music02/",
             "https://www.tiktok.com/@morgannmusic"
           ]
         },
@@ -54,8 +49,8 @@
           "@type": "Person",
           "@id": "https://morgannmusic.uk/#person",
           "name": "Morgann Rachedi",
-          "alternateName": "Morgann Music",
-          "url": "https://morgannmusic.uk/morgannrachedi.html",
+          "url": "https://morgannmusic.uk/morgannrachedi",
+          "jobTitle": "Compositeur et Producteur",
           "birthPlace": {
             "@type": "Place",
             "name": "Vienne, France"
@@ -64,6 +59,16 @@
             "@type": "Place",
             "name": "Condrieu, France"
           }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://morgannmusic.uk/#website",
+          "url": "https://morgannmusic.uk/",
+          "name": "Morgann Music",
+          "publisher": {
+            "@id": "https://morgannmusic.uk/#artist"
+          },
+          "inLanguage": "fr-FR"
         }
       ]
     }
@@ -92,8 +97,8 @@
                 </p>
 
                 <div class="social-pills">
-                    <a href="https://music.apple.com/fr/artist/morgann-music/1820890727" target="_blank"
-                        rel="noopener" class="social-pill" aria-label="Apple Music">
+                    <a href="https://music.apple.com/fr/artist/morgann-music/1820890727" target="_blank" rel="noopener"
+                        class="social-pill" aria-label="Apple Music">
                         <i class="fa-brands fa-apple"></i> Apple Music
                     </a>
                     <a href="https://open.spotify.com/intl-fr/artist/0WJlJdaavSKPNoCSSHb8OC" target="_blank"
@@ -104,7 +109,8 @@
                         class="social-pill" aria-label="YouTube">
                         <i class="fa-brands fa-youtube"></i> YouTube
                     </a>
-                    <a href="https://play.morgannmusic.uk/artiste?id=1" target="_blank" rel="noopener" class="social-pill accent-pill">
+                    <a href="https://play.morgannmusic.uk/artiste?id=1" target="_blank" rel="noopener"
+                        class="social-pill accent-pill">
                         <i class="fa-solid fa-play"></i> Écouter sur Play
                     </a>
                 </div>
@@ -137,8 +143,7 @@
                         </p>
 
                         <div class="buttons-group" id="last-links">
-                            <a href="#" target="_blank" rel="noopener" id="last-spotify"
-                                class="btn btn-spotify hidden">
+                            <a href="#" target="_blank" rel="noopener" id="last-spotify" class="btn btn-spotify hidden">
                                 <i class="fa-brands fa-spotify"></i> Spotify
                             </a>
                             <a href="#" target="_blank" rel="noopener" id="last-apple" class="btn btn-apple hidden">
